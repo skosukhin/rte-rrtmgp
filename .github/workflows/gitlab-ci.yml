@@ -15,11 +15,6 @@ jobs:
   # Deferred GitLab pipelines at gitlab.dkrz.de (see .gitlab/dkrz.yml):
   #
   trigger:
-    if: |
-      github.repository_owner == 'earth-system-radiation' &&
-        ( github.event_name != 'pull_request' ||
-          ( github.event.pull_request.head.repo.owner.login == github.repository_owner &&
-            github.event.pull_request.user.login != 'dependabot[bot]' ))
     runs-on: ubuntu-latest
     outputs:
       ref-type: ${{ steps.g-push-rev.outputs.ref-type }}
